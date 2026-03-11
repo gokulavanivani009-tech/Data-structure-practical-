@@ -1,0 +1,45 @@
+List ADT – Student Record Management (Array)
+
+students = []
+
+def insert_student():
+    id = int(input("Enter ID: "))
+    name = input("Enter Name: ")
+    marks = int(input("Enter Marks: "))
+    students.append([id, name, marks])
+
+def delete_student():
+    id = int(input("Enter ID to delete: "))
+    for s in students:
+        if s[0] == id:
+            students.remove(s)
+            print("Student Deleted")
+            return
+    print("Student Not Found")
+
+def search_student():
+    id = int(input("Enter ID to search: "))
+    for s in students:
+        if s[0] == id:
+            print("Record:", s)
+            return
+    print("Student Not Found")
+
+def display_students():
+    for s in students:
+        print(s)
+
+while True:
+    print("\n1.Insert 2.Delete 3.Search 4.Display 5.Exit")
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        insert_student()
+    elif ch == 2:
+        delete_student()
+    elif ch == 3:
+        search_student()
+    elif ch == 4:
+        display_students()
+    else:
+        break
